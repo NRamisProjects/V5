@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="Objetivo Himalaya: hábitos, constancia y progreso diario.">
+  <title>Objetivo Himalaya</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="icon-btn menu-button" id="menuToggle" aria-label="Abrir menú">☰</button>
+    <a class="brand" href="#" id="brandHome" aria-label="Objetivo Himalaya, inicio">
+      <img src="logo.svg" alt="Logo de Objetivo Himalaya">
+    </a>
+    <div class="top-actions">
+      <button class="icon-btn" id="homeButton" aria-label="Inicio">⌂</button>
+      <button class="icon-btn" id="searchButton" aria-label="Buscar día">⌕</button>
+    </div>
+  </header>
+
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-head"><img src="logo.svg" alt=""><strong>OBJETIVO HIMALAYA</strong></div>
+    <button class="drawer-link" id="drawerHome">⌂ <span>Inicio</span></button>
+    <button class="drawer-link" id="drawerSearch">▣ <span>Buscar día</span></button>
+    <p class="drawer-note">Tu progreso, un día a la vez.</p>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main>
+    <section id="homeView">
+      <div class="month-heading">
+        <button class="subtle-btn" id="prevMonth" aria-label="Mes anterior">‹</button>
+        <h1 id="monthTitle"></h1>
+        <button class="subtle-btn" id="nextMonth" aria-label="Mes siguiente">›</button>
+      </div>
+      <section class="week-panel">
+        <div class="week-title"><button class="week-nav" id="prevWeek" aria-label="Semana anterior">‹</button><span class="week-heading-label">SEMANA <span class="muted" id="weekRange"></span></span><button class="week-nav" id="nextWeek" aria-label="Semana siguiente">›</button></div>
+        <div class="week-strip" id="weekStrip"></div>
+      </section>
+
+      <section class="table-panel">
+        <div class="table-heading">
+          <h2>Mis hábitos</h2>
+          <span class="muted">Toca ✓ o × para registrar</span>
+        </div>
+        <div class="table-scroll">
+          <table id="habitTable">
+            <thead id="habitHead"></thead>
+            <tbody id="habitBody"></tbody>
+          </table>
+        </div>
+        <button class="add-main" id="addGlobalHabit"><span>＋</span> Añadir hábito para los próximos días</button>
+      </section>
+      <p class="footnote">Los hábitos nuevos de esta pantalla empiezan hoy y no modifican días anteriores.</p>
+    </section>
+
+    <section id="dayView" class="hidden">
+      <div class="day-topline">
+        <button class="back-btn" id="backHome">‹ <span>Volver</span></button>
+        <div class="day-progress" id="dayProgress"></div>
+      </div>
+      <h1 class="day-title" id="dayTitle"></h1>
+      <div class="day-card">
+        <div class="card-title"><span>HÁBITOS DEL DÍA</span><span class="muted" id="dayCount"></span></div>
+        <div id="dayHabitList" class="day-habits"></div>
+        <button class="add-day" id="addDayHabit">＋ Añadir hábito solo a este día</button>
+      </div>
+      <div class="notes-card">
+        <label for="dayNotes">✎ &nbsp;Notas</label>
+        <textarea id="dayNotes" rows="7" placeholder="Escribe aquí tus notas del día..."></textarea>
+        <p class="muted small">Tus notas se guardan automáticamente.</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="habitDialog">
+    <form id="habitForm" novalidate>
+      <div class="dialog-top"><h2 id="dialogTitle">Nuevo hábito</h2><button class="close-btn" type="button" id="closeHabitDialog" aria-label="Cerrar">×</button></div>
+      <label for="habitName">Nombre del hábito</label>
+      <input id="habitName" maxlength="48" placeholder="Ej. Leer 20 minutos" required>
+      <label for="habitSymbol">Símbolo</label>
+      <select id="habitSymbol">
+        <option>📚</option><option>🏋️</option><option>💧</option><option>🍎</option>
+        <option>🛏️</option><option>🧘</option><option>✍️</option><option>🎯</option>
+        <option>🚶</option><option>🎨</option><option>🎸</option><option>💻</option>
+        <option>🌱</option><option>⭐</option><option>❤️</option><option>🏔️</option>
+        <option>🧠</option><option>☀️</option><option>🧹</option><option>📖</option>
+      </select>
+      <p class="muted small" id="dialogHint"></p>
+      <div class="dialog-actions"><button class="cancel-btn" type="button" id="cancelHabit">Cancelar</button><button class="gold-btn" id="saveHabit" type="submit" value="save">Guardar hábito</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="renameDialog">
+    <form id="renameHabitForm" novalidate>
+      <div class="dialog-top"><h2>Renombrar hábito</h2><button class="close-btn" type="button" id="cancelRename" aria-label="Cerrar">×</button></div>
+      <label for="renameHabitName">Nuevo nombre</label>
+      <input id="renameHabitName" maxlength="48" required>
+      <div class="dialog-actions"><button class="cancel-btn" type="button" id="cancelRenameBottom">Cancelar</button><button class="gold-btn" type="submit">Guardar</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="searchDialog">
+    <form method="dialog">
+      <div class="dialog-top"><h2>Elegir un día</h2><button class="close-btn" value="cancel">×</button></div>
+      <label for="dateSearch">Selecciona la fecha</label>
+      <input type="date" id="dateSearch">
+      <div class="dialog-actions"><button class="cancel-btn" value="cancel">Cancelar</button><button class="gold-btn" id="goToDate" value="go">Abrir día</button></div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
